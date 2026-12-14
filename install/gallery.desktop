@@ -1,0 +1,14 @@
+# Goes to ~/.local/share/applications/gallery.desktop, the program to the place in Exec. The icon is the phone's own.
+# The package starts it through sailjail, with the permissions below and those in sharan-gallery.profile.
+[Desktop Entry]
+Type=Application
+Name=Sharan Gallery
+X-Sharan-Name=Gallery
+Icon=icon-launcher-gallery
+Exec=/home/defaultuser/gallery/gallery
+X-Sharan-Replaces=jolla-gallery.desktop
+
+[X-Sailjail]
+OrganizationName=io.bnblab.sharan
+ApplicationName=gallery
+Permissions=Pictures;Videos;Audio;RemovableMedia
