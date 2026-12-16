@@ -5,6 +5,7 @@
 //!   --log                      says what happens and when
 //!   --for SECONDS              closes by itself
 //!   --do STEPS                 fingers for tests, see script.rs
+//!   --offscreen                draws into memory at the phone's size, without a window: pictures on a computer
 //!   --profile FILE             with the cargo feature `profile`: where the processor's time went
 mod app;
 mod grid;
@@ -39,6 +40,7 @@ struct Options {
     until: Option<i64>,
     steps: String,
     profile: Option<PathBuf>,
+    offscreen: bool,
 }
 fn options() -> Result<Options, String> {
     let mut o = Options::default();
@@ -51,6 +53,7 @@ fn options() -> Result<Options, String> {
             "--do" => o.steps = value()?,
             "--profile" => o.profile = Some(value()?.into()),
             "--log" => LOG.store(true, Relaxed),
+            "--offscreen" => o.offscreen = true,
             _ => return Err(format!("{k}? See the top of gallery/src/main.rs")),
         }
     }
@@ -104,11 +107,12 @@ fn main() {
     if !o.steps.is_empty() {
         viewer::held::pretend(0); // a test is the same however the phone lies
     }
-    let app = ui::run("Gallery", "gallery", |_| {
+    let ready = |_: &mut ui::Canvas| {
         log("window ready");
         viewer::held::in_sight(true);
         gallery
-    });
+    };
+    let app = if o.offscreen { ui::offscreen((1032, 2272), ready) } else { ui::run("Gallery", "gallery", ready) };
     if let Err(e) = app {
         stop(1, format!("no window: {e}"));
     }

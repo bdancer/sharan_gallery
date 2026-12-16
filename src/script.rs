@@ -5,6 +5,7 @@
 //!   hold X Y                    rests until the photo is marked
 //!   mark X Y X Y                rests, then moves over others in 400 ms
 //!   drag X Y X Y MS             lets go while moving
+//!   press X Y                   a finger that stays, until `lift X Y`
 //!   pinch X Y FROM TO MS        two fingers around a point, so far apart
 //!   turn N                      as if the phone was held like this: 0 upright, 1 its left side up, 3 its right side up
 //!   shot FILE.ppm               the next frame, exactly as the screen gets it
@@ -53,6 +54,8 @@ fn parse(text: &str) -> Result<Vec<Step>, String> {
             ("wait", [ms]) => steps.push((*ms as u64, None)),
             ("tap", &[x, y]) => steps.extend(tap(x, y)),
             ("twice", &[x, y]) => steps.extend(tap(x, y).into_iter().chain(tap(x, y))),
+            ("press", &[x, y]) => steps.push((0, finger(0, Down, x, y))),
+            ("lift", &[x, y]) => steps.push((0, finger(0, Up, x, y))),
             ("hold", &[x, y]) => steps.extend([(0, finger(0, Down, x, y)), (520, finger(0, Up, x, y))]),
             ("mark", &[x, y, x2, y2]) => {
                 steps.extend([(0, finger(0, Down, x, y)), (500, None)]);

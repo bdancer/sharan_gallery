@@ -26,7 +26,10 @@ Part of [Sharan](https://github.com/bdancer/sharan).
 - **Keep albums.** Camera, Videos and Screenshots fill themselves, and Favorites holds what you mark with the heart. Make your own as well: an album is only a list, so your photos stay where they are.
 - **Choose many at once.** Hold a photo and slide your finger over the others. Then share them, add them to Favorites or an album, or delete them.
 - **Get deleted photos back.** A deleted photo goes to Recently Deleted, at the end of Albums, and stays there for 30 days. Recover brings it back to where it was.
-- **Share and edit.** Both open what the phone already has: its share menu, and the photo editor of the original Gallery.
+- **Edit photos.** Crop, straighten, turn and mirror; set light, contrast, highlights, shadows, color, warmth, tint and vignette, or let Auto do it; or choose a filter: Vivid, Warm, Cool, Fade, Mono or Noir, as strong as you like. Undo and Redo go back and forth, and Hold to Compare shows the original. Your photo itself is never changed: Reset brings it back as it was, also months later.
+- **Share.** Share opens the phone's share menu. An edited photo is shared as you see it. Save as Copy, in the details of an edited photo, writes it as a new photo beside the original, for other apps and your computer.
+
+**How editing works.** An edit is a few lines of text in `~/.local/share/gallery/edits`, beside your favorites and albums: crop, angle, light, color. Every picture of the photo is drawn with it. A photo that another app renames keeps its edit, and so does a deleted one in Recently Deleted. Other apps, and the photo copied to a computer, show the original, until you choose Save as Copy.
 
 **How deleting works.** Delete moves the file into a hidden folder named `.recently-deleted` beside it, on the same storage, so it still takes its room there. The Gallery removes it for good 30 days later, the next time it is opened. Delete Now in Recently Deleted removes it at once, after a question, and frees the room. Deleting ten photos or more at once asks first. Photos you delete in Sharan Camera go the same way.
 
@@ -38,7 +41,7 @@ Download the package from [sailfish.bnblab.io](https://sailfish.bnblab.io/). [Th
 
 The app runs in Sailfish OS's sandbox. At the first start the phone asks you to allow your pictures and videos, sound, and memory cards. The app also reads how the phone is held, to turn with it. Everything else on the phone stays closed to it.
 
-Removing the app leaves its small copies of your photos in `~/.cache/gallery`, and your favorites and albums in `~/.local/share/gallery`. Delete these two folders by hand if you don't want them any more. Photos in Recently Deleted stay in their `.recently-deleted` folders: recover or delete them in the app first.
+Removing the app leaves its small copies of your photos in `~/.cache/gallery`, and your favorites, albums and edits in `~/.local/share/gallery`. Delete these two folders by hand if you don't want them any more. Photos in Recently Deleted stay in their `.recently-deleted` folders: recover or delete them in the app first.
 
 Tested on the Jolla Phone (2026) with Sailfish OS 5.2 only, so other phones may have problems.
 
@@ -47,8 +50,8 @@ Tested on the Jolla Phone (2026) with Sailfish OS 5.2 only, so other phones may 
 - HEIC photos are listed, but shown without a picture. GIFs do not move.
 - No search, no map and no slideshow. A place is shown as plain coordinates.
 - Albums cannot be renamed, and only an empty album can be removed.
-- Videos can be watched, but not edited.
-- Other apps cannot open a photo in it. Keep the original Gallery installed: the editor is part of it.
+- Videos can be watched, but not edited. The editor has no blur, markup, perspective, sharpening or healing yet, and edits cannot be copied from one photo to others.
+- Other apps cannot open a photo in it.
 - English only.
 
 ## Build
